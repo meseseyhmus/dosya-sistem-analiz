@@ -1,0 +1,193 @@
+{
+    "format": "ISO 9660",
+    "volumeLabel": "FORENSIC_EVIDENCE_2024",
+    "root": {
+        "name": "/",
+        "type": "directory",
+        "lba": 18,
+        "children": [
+            {
+                "name": "VIDEO_TS",
+                "type": "directory",
+                "lba": 256,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "VIDEO_TS.IFO",
+                        "type": "file",
+                        "lba": 256,
+                        "size": 65536,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "VIDEO_TS.BUP",
+                        "type": "file",
+                        "lba": 288,
+                        "size": 65536,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "VTS_01_0.IFO",
+                        "type": "file",
+                        "lba": 512,
+                        "size": 131072,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "VTS_01_1.VOB",
+                        "type": "file",
+                        "lba": 1024,
+                        "size": 1073741824,
+                        "fileType": "video"
+                    },
+                    {
+                        "name": "VTS_01_2.VOB",
+                        "type": "file",
+                        "lba": 2048,
+                        "size": 1073741824,
+                        "fileType": "video"
+                    },
+                    {
+                        "name": "VTS_01_3.VOB",
+                        "type": "file",
+                        "lba": 4096,
+                        "size": 536870912,
+                        "fileType": "video"
+                    }
+                ]
+            },
+            {
+                "name": "AUDIO",
+                "type": "directory",
+                "lba": 8192,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "track01.wav",
+                        "type": "file",
+                        "lba": 8192,
+                        "size": 52428800,
+                        "fileType": "audio"
+                    },
+                    {
+                        "name": "track02.wav",
+                        "type": "file",
+                        "lba": 8193,
+                        "size": 41943040,
+                        "fileType": "audio"
+                    }
+                ]
+            },
+            {
+                "name": "DOCUMENTS",
+                "type": "directory",
+                "lba": 12288,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "report.pdf",
+                        "type": "file",
+                        "lba": 12288,
+                        "size": 2097152,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "evidence.docx",
+                        "type": "file",
+                        "lba": 16384,
+                        "size": 1048576,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "notes.txt",
+                        "type": "file",
+                        "lba": 16400,
+                        "size": 4096,
+                        "fileType": "data"
+                    }
+                ]
+            },
+            {
+                "name": "IMAGES",
+                "type": "directory",
+                "lba": 20480,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "photo_001.jpg",
+                        "type": "file",
+                        "lba": 20480,
+                        "size": 3145728,
+                        "fileType": "image"
+                    },
+                    {
+                        "name": "photo_002.jpg",
+                        "type": "file",
+                        "lba": 22016,
+                        "size": 2621440,
+                        "fileType": "image"
+                    },
+                    {
+                        "name": "screenshot.png",
+                        "type": "file",
+                        "lba": 23296,
+                        "size": 1572864,
+                        "fileType": "image"
+                    }
+                ]
+            },
+            {
+                "name": "BACKUP",
+                "type": "directory",
+                "lba": 32768,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "archive.tar.gz",
+                        "type": "file",
+                        "lba": 32768,
+                        "size": 104857600,
+                        "fileType": "data"
+                    },
+                    {
+                        "name": "recovery.img",
+                        "type": "file",
+                        "lba": 40960,
+                        "size": 52428800,
+                        "fileType": "data"
+                    }
+                ]
+            },
+            {
+                "name": "SYSTEM",
+                "type": "directory",
+                "lba": 49152,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "autorun.inf",
+                        "type": "file",
+                        "lba": 49152,
+                        "size": 256,
+                        "fileType": "data"
+                    }
+                ]
+            },
+            {
+                "name": "LOGS",
+                "type": "directory",
+                "lba": 65536,
+                "size": 0,
+                "children": [
+                    {
+                        "name": "access.log",
+                        "type": "file",
+                        "lba": 65536,
+                        "size": 524288,
+                        "fileType": "data"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,90 @@
+{
+    "diskType": "DVD-R",
+    "label": "FORENSIC_EVIDENCE_2024",
+    "capacity": "4.7GB",
+    "capacityBytes": 4707319808,
+    "totalSectors": 2298496,
+    "sectorSize": 2048,
+    "format": "ISO 9660 + UDF Bridge",
+    "sessions": 2,
+    "tracks": 3,
+    "creationDate": "2024-03-15T14:32:00Z",
+    "layers": {
+        "leadIn": {
+            "startRadius": 22.0,
+            "endRadius": 25.0,
+            "height": 0.15,
+            "color": "#0ff4c6",
+            "description": "Table of Contents (TOC) — Session pointers, disc identification"
+        },
+        "session": {
+            "startRadius": 25.0,
+            "endRadius": 58.0,
+            "height": 0.12,
+            "sessions": [
+                {
+                    "id": 0,
+                    "startLBA": 0,
+                    "endLBA": 1048576,
+                    "color": "#6c5ce7",
+                    "label": "Session 1 — Main Data"
+                },
+                {
+                    "id": 1,
+                    "startLBA": 1048576,
+                    "endLBA": 2298496,
+                    "color": "#00b894",
+                    "label": "Session 2 — Supplemental"
+                }
+            ]
+        },
+        "track": {
+            "startRadius": 25.0,
+            "endRadius": 58.0,
+            "height": 0.08,
+            "spiralTurns": 22188,
+            "color": "#fdcb6e",
+            "tracks": [
+                {
+                    "id": 1,
+                    "type": "data",
+                    "startLBA": 0,
+                    "endLBA": 800000
+                },
+                {
+                    "id": 2,
+                    "type": "data",
+                    "startLBA": 800000,
+                    "endLBA": 1048576
+                },
+                {
+                    "id": 3,
+                    "type": "data",
+                    "startLBA": 1048576,
+                    "endLBA": 2298496
+                }
+            ]
+        },
+        "fileSystem": {
+            "startRadius": 25.0,
+            "endRadius": 58.0,
+            "height": 0.2,
+            "format": "ISO9660",
+            "color": "#e17055",
+            "totalFiles": 847,
+            "totalDirectories": 62
+        },
+        "sectorGrid": {
+            "radialDivisions": 48,
+            "angularDivisions": 96,
+            "height": 0.05,
+            "statusColors": {
+                "read": "#00ff88",
+                "damaged": "#ff4444",
+                "partial": "#ffaa00",
+                "empty": "#333333",
+                "system": "#4dabf7"
+            }
+        }
+    }
+}

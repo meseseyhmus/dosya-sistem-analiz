@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Storage Forensic Visualizer — 3D dijital depolama analiz platformu">
+  <title>Digital Storage Forensic Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-ring">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+      </div>
+      <h1 class="loader-title">DIGITAL STORAGE</h1>
+      <p class="loader-subtitle">FORENSIC VISUALIZER</p>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+      <p class="loader-status">Başlatılıyor...</p>
+    </div>
+  </div>
+
+  <!-- ═══ DEVICE SELECTOR SCREEN ═══ -->
+  <div id="device-selector" class="screen hidden">
+    <div class="selector-header">
+      <h1 data-i18n="device.select.title">Aygıt Türü Seçin</h1>
+      <p data-i18n="device.select.subtitle">İncelemek istediğiniz depolama aygıtını seçin</p>
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="device-grid">
+      <div class="device-card" data-device="cd">
+        <div class="device-icon">💿</div>
+        <div class="device-name" data-i18n="device.cd">CD / DVD</div>
+        <div class="device-desc" data-i18n="device.cd.desc">Optik medya analizi</div>
+        <div class="device-formats">ISO9660 · UDF</div>
+      </div>
+      <div class="device-card" data-device="usb">
+        <div class="device-icon">🔌</div>
+        <div class="device-name" data-i18n="device.usb">USB Flash</div>
+        <div class="device-desc" data-i18n="device.usb.desc">Flash bellek analizi</div>
+        <div class="device-formats">FAT32 · exFAT · NTFS</div>
+      </div>
+      <div class="device-card" data-device="ssd">
+        <div class="device-icon">💾</div>
+        <div class="device-name" data-i18n="device.ssd">SSD</div>
+        <div class="device-desc" data-i18n="device.ssd.desc">Katı hal sürücü analizi</div>
+        <div class="device-formats">NTFS · EXT4 · APFS</div>
+      </div>
+      <div class="device-card" data-device="hdd">
+        <div class="device-icon">🖴</div>
+        <div class="device-name" data-i18n="device.hdd">HDD</div>
+        <div class="device-desc" data-i18n="device.hdd.desc">Sabit disk analizi</div>
+        <div class="device-formats">NTFS · EXT4 · HFS+</div>
+      </div>
+      <div class="device-card" data-device="external">
+        <div class="device-icon">📦</div>
+        <div class="device-name" data-i18n="device.external">Harici Disk</div>
+        <div class="device-desc" data-i18n="device.external.desc">Harici sürücü analizi</div>
+        <div class="device-formats">exFAT · NTFS</div>
+      </div>
+      <div class="device-card" data-device="sdcard">
+        <div class="device-icon">📱</div>
+        <div class="device-name" data-i18n="device.sdcard">SD Kart</div>
+        <div class="device-desc" data-i18n="device.sdcard.desc">Hafıza kartı analizi</div>
+        <div class="device-formats">FAT32 · exFAT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ UPLOAD SCREEN ═══ -->
+  <div id="upload-screen" class="screen hidden">
+    <div class="upload-container">
+      <button id="btn-back-device" class="btn-back" data-i18n="btn.back">← Geri</button>
+      <div class="upload-device-badge" id="upload-device-badge">💿 CD/DVD</div>
+      <h2 data-i18n="upload.title">Disk İmajı Yükle</h2>
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-icon">📁</div>
+        <p class="upload-text" data-i18n="upload.drop">Dosyayı sürükleyin veya tıklayın</p>
+        <p class="upload-formats" data-i18n="upload.formats">Desteklenen: .iso .img .dd .raw .bin .e01</p>
+        <p class="upload-maxsize" data-i18n="upload.maxsize">Maks. 2GB</p>
+        <input type="file" id="file-input" accept=".iso,.img,.dd,.raw,.bin,.e01,.vhd,.vmdk" hidden>
+      </div>
+      <div class="upload-progress hidden" id="upload-progress">
+        <div class="upload-progress-bar">
+          <div class="upload-progress-fill" id="upload-progress-fill"></div>
+        </div>
+        <p class="upload-status" id="upload-status" data-i18n="upload.parsing">Analiz ediliyor...</p>
+      </div>
+      <div class="upload-divider"><span data-i18n="upload.or">veya</span></div>
+      <button id="btn-demo-data" class="btn-demo" data-i18n="upload.demo">Demo Veri ile Devam Et</button>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN 3D VIEWER ═══ -->
+  <div id="app" class="hidden" style="display:none">
+    <header id="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-back-main" class="btn-back-sm" title="Geri">←</button>
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <circle cx="16" cy="16" r="14" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="10" fill="none" stroke="url(#logoGrad)" stroke-width="0.8"
+              stroke-dasharray="3 2" />
+            <circle cx="16" cy="16" r="6" fill="none" stroke="url(#logoGrad)" stroke-width="0.5" />
+            <circle cx="16" cy="16" r="2" fill="url(#logoGrad)" />
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#0ff4c6" />
+                <stop offset="100%" stop-color="#6c5ce7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="top-bar-title">
+          <h1 data-i18n="app.title">Dijital Depolama Forensic Görselleştirici</h1>
+          <span class="badge" data-i18n="app.badge">3D İNCELEME</span>
+        </div>
+      </div>
+      <div class="top-bar-center">
+        <span class="info-chip" id="chip-device">DVD-R</span>
+        <span class="info-chip" id="chip-label">DEMO</span>
+        <span class="info-chip" id="chip-format">ISO 9660</span>
+      </div>
+      <div class="top-bar-right">
+        <div class="lang-toggle-sm">
+          <button class="lang-btn-sm active" data-lang="tr">TR</button>
+          <button class="lang-btn-sm" data-lang="en">EN</button>
+        </div>
+        <button id="btn-presentation" class="btn-glow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg><span data-i18n="present.btn">Sunum</span></button>
+        <button id="btn-reset" class="btn-ghost" title="Reset (R)"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg></button>
+        <div class="fps-counter" id="fps-counter">60 FPS</div>
+      </div>
+    </header>
+
+    <div id="canvas-container"></div>
+
+    <!-- Left Panel -->
+    <aside id="left-panel" class="glass-panel">
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-tab="layers"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+          </svg> <span data-i18n="nav.layers">Katmanlar</span></button>
+        <button class="panel-tab" data-tab="filetree"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+          </svg> <span data-i18n="nav.filetree">Dosya Ağacı</span></button>
+        <button class="panel-tab" data-tab="analysis"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg> <span data-i18n="nav.analysis">Analiz</span></button>
+      </div>
+      <div class="tab-content active" id="tab-layers">
+        <div class="layer-list" id="layer-list"></div>
+        <div class="panel-footer"><button id="btn-show-all" class="btn-sm" data-i18n="layer.showall">Tümünü
+            Göster</button></div>
+      </div>
+      <div class="tab-content" id="tab-filetree">
+        <div class="filetree-header"><span class="filetree-volume" id="volume-label">—</span><span
+            class="filetree-format" id="fs-format">—</span></div>
+        <div class="filetree-stats" id="filetree-stats"></div>
+        <div class="filetree-container" id="filetree-container"></div>
+      </div>
+      <div class="tab-content" id="tab-analysis">
+        <div class="analysis-section">
+          <h3 class="analysis-title" data-i18n="analysis.overview">📊 Disk Genel Bakış</h3>
+          <div id="analysis-overview"></div>
+        </div>
+        <div class="analysis-section">
+          <h3 class="analysis-title" data-i18n="analysis.filetypes">📁 Dosya Tipi Dağılımı</h3>
+          <div id="analysis-filetypes"></div>
+        </div>
+        <div class="analysis-section">
+          <h3 class="analysis-title" data-i18n="analysis.health">🔍 Sektör Sağlığı</h3>
+          <div id="analysis-sectors"></div>
+        </div>
+        <div class="analysis-section">
+          <h3 class="analysis-title" data-i18n="analysis.anomalies">⚠️ Anomaliler</h3>
+          <div id="analysis-anomalies"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Panel -->
+    <aside id="info-panel" class="glass-panel">
+      <div class="panel-header"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg><span data-i18n="nav.inspector">İnceleyici</span></div>
+      <div id="info-content" class="info-content">
+        <div class="info-placeholder"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1" opacity="0.3">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 12l2 2 4-4" />
+          </svg>
+          <p data-i18n="inspector.placeholder">İncelemek için bir sektör veya dosya seçin</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hex Panel -->
+    <div id="hex-panel" class="hex-panel">
+      <div class="hex-header">
+        <div class="hex-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg><span id="hex-sector-title">Sector #—</span></div><button id="hex-close" class="btn-icon">✕</button>
+      </div>
+      <div class="hex-meta"><span class="hex-chip" id="hex-status">—</span><span class="hex-chip"
+          id="hex-size">—</span><span class="hex-chip" id="hex-lba">—</span></div>
+      <div class="hex-description" id="hex-description"></div>
+      <div class="hex-file" id="hex-file"></div>
+      <div class="hex-content">
+        <table class="hex-table">
+          <thead>
+            <tr>
+              <th>Offset</th>
+              <th colspan="16">Hex</th>
+              <th>ASCII</th>
+            </tr>
+          </thead>
+          <tbody id="hex-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Presentation Controls -->
+    <div id="presentation-controls" class="presentation-bar hidden">
+      <button id="pres-prev" class="pres-btn">⏮</button>
+      <button id="pres-play" class="pres-btn pres-play">▶</button>
+      <button id="pres-next" class="pres-btn">⏭</button>
+      <div class="pres-progress">
+        <div class="pres-progress-bar" id="pres-progress-bar"></div>
+      </div>
+      <div class="pres-step" id="pres-step-label">Adım 1/5</div>
+      <select id="pres-speed" class="pres-speed">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="2">2x</option>
+      </select>
+      <button id="pres-exit" class="pres-btn pres-exit">✕</button>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+    <div id="shortcuts-hint" class="shortcuts-hint"><span><kbd>R</kbd> <span
+          data-i18n="shortcut.reset">Sıfırla</span></span><span><kbd>1-5</kbd> <span
+          data-i18n="shortcut.layers">Katmanlar</span></span><span><kbd>P</kbd> <span
+          data-i18n="shortcut.present">Sunum</span></span><span><kbd>Esc</kbd> <span
+          data-i18n="shortcut.close">Kapat</span></span></div>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"/build/three.module.min.js","three/addons/":"/jsm/"}}</script>
+  <script src="/libs/gsap.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

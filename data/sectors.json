@@ -1,0 +1,179 @@
+{
+    "totalSectors": 4608,
+    "visibleSectors": 4608,
+    "sectorSize": 2048,
+    "grid": {
+        "radial": 48,
+        "angular": 96
+    },
+    "sectors": [
+        {
+            "id": 0,
+            "lba": 0,
+            "status": "system",
+            "type": "PVD",
+            "file": null
+        },
+        {
+            "id": 1,
+            "lba": 16,
+            "status": "system",
+            "type": "PVD",
+            "file": null
+        },
+        {
+            "id": 2,
+            "lba": 17,
+            "status": "system",
+            "type": "SVD",
+            "file": null
+        },
+        {
+            "id": 3,
+            "lba": 18,
+            "status": "system",
+            "type": "VDST",
+            "file": null
+        },
+        {
+            "id": 100,
+            "lba": 256,
+            "status": "read",
+            "type": "data",
+            "file": "/VIDEO_TS/VIDEO_TS.IFO"
+        },
+        {
+            "id": 101,
+            "lba": 257,
+            "status": "read",
+            "type": "data",
+            "file": "/VIDEO_TS/VIDEO_TS.IFO"
+        },
+        {
+            "id": 200,
+            "lba": 512,
+            "status": "read",
+            "type": "data",
+            "file": "/VIDEO_TS/VTS_01_0.IFO"
+        },
+        {
+            "id": 300,
+            "lba": 1024,
+            "status": "read",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_1.VOB"
+        },
+        {
+            "id": 301,
+            "lba": 1025,
+            "status": "read",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_1.VOB"
+        },
+        {
+            "id": 500,
+            "lba": 2048,
+            "status": "read",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_2.VOB"
+        },
+        {
+            "id": 800,
+            "lba": 4096,
+            "status": "damaged",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_3.VOB"
+        },
+        {
+            "id": 801,
+            "lba": 4097,
+            "status": "damaged",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_3.VOB"
+        },
+        {
+            "id": 802,
+            "lba": 4098,
+            "status": "partial",
+            "type": "video",
+            "file": "/VIDEO_TS/VTS_01_3.VOB"
+        },
+        {
+            "id": 1000,
+            "lba": 8192,
+            "status": "read",
+            "type": "audio",
+            "file": "/AUDIO/track01.wav"
+        },
+        {
+            "id": 1001,
+            "lba": 8193,
+            "status": "read",
+            "type": "audio",
+            "file": "/AUDIO/track02.wav"
+        },
+        {
+            "id": 1200,
+            "lba": 12288,
+            "status": "read",
+            "type": "data",
+            "file": "/DOCUMENTS/report.pdf"
+        },
+        {
+            "id": 1500,
+            "lba": 16384,
+            "status": "read",
+            "type": "data",
+            "file": "/DOCUMENTS/evidence.docx"
+        },
+        {
+            "id": 1800,
+            "lba": 20480,
+            "status": "read",
+            "type": "image",
+            "file": "/IMAGES/photo_001.jpg"
+        },
+        {
+            "id": 2000,
+            "lba": 24576,
+            "status": "empty",
+            "type": "empty",
+            "file": null
+        },
+        {
+            "id": 2500,
+            "lba": 32768,
+            "status": "read",
+            "type": "data",
+            "file": "/BACKUP/archive.tar.gz"
+        },
+        {
+            "id": 3000,
+            "lba": 40960,
+            "status": "partial",
+            "type": "data",
+            "file": "/BACKUP/recovery.img"
+        },
+        {
+            "id": 3500,
+            "lba": 49152,
+            "status": "read",
+            "type": "data",
+            "file": "/SYSTEM/autorun.inf"
+        },
+        {
+            "id": 4000,
+            "lba": 57344,
+            "status": "empty",
+            "type": "empty",
+            "file": null
+        },
+        {
+            "id": 4500,
+            "lba": 65536,
+            "status": "read",
+            "type": "data",
+            "file": "/LOGS/access.log"
+        }
+    ]
+}
